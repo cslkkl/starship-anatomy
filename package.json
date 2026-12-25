@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,mjs,cjs,json,css,html,md,yml,yaml}\"",
-    "format:check": "prettier --check \"**/*.{js,mjs,cjs,json,css,html,md,yml,yaml}\""
+    "format:check": "prettier --check \"**/*.{js,mjs,cjs,json,css,html,md,yml,yaml}\"",
+    "test": "node --test"
   },
   "dependencies": {
     "three": "^0.187.0"
