@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { HandTracker, drawHandOverlay } from "./hands.js";
 import { clamp, damp } from "./util.js";
 
-export function createGestureController({ camera, controls, canvas, hooks }) {
+export function createGestureController({ camera, controls, hooks }) {
   const tracker = new HandTracker();
 
   const videoEl = document.createElement("video");
@@ -90,9 +90,10 @@ export function createGestureController({ camera, controls, canvas, hooks }) {
       }
       stream = await requestCamera();
     } catch (e) {
-      const msg = e && e.name === "NotAllowedError"
-        ? "摄像头权限被拒绝，请在地址栏右侧允许后重试"
-        : "无法访问摄像头：" + (e && e.message ? e.message : e);
+      const msg =
+        e && e.name === "NotAllowedError"
+          ? "摄像头权限被拒绝，请在地址栏右侧允许后重试"
+          : "无法访问摄像头：" + (e && e.message ? e.message : e);
       hooks.onStatus && hooks.onStatus("denied", msg);
       return;
     }
@@ -114,7 +115,8 @@ export function createGestureController({ camera, controls, canvas, hooks }) {
       hooks.onMode && hooks.onMode("gesture");
       hooks.onStatus && hooks.onStatus("ready", "手势已就绪");
     } catch (e) {
-      hooks.onStatus && hooks.onStatus("error", "手势初始化失败：" + (e && e.message ? e.message : e));
+      hooks.onStatus &&
+        hooks.onStatus("error", "手势初始化失败：" + (e && e.message ? e.message : e));
       disable();
     }
   }
@@ -142,18 +144,6 @@ export function createGestureController({ camera, controls, canvas, hooks }) {
   function toggle() {
     if (state.on) disable();
     else enable();
-  }
-
-  /* ---------------- 相机旋转（直接改 position，OrbitControls 会据此重算） ---------------- */
-  function orbitBy(dTheta, dPhi) {
-    _offset.copy(camera.position).sub(controls.target);
-    _sph.setFromVector3(_offset);
-    _sph.theta += dTheta;
-    _sph.phi = clamp(_sph.phi + dPhi, 0.12, Math.PI - 0.12);
-    _sph.makeSafe();
-    _offset.setFromSpherical(_sph);
-    camera.position.copy(controls.target).add(_offset);
-    camera.lookAt(controls.target);
   }
 
   function zoomBy(factor) {
@@ -192,7 +182,8 @@ export function createGestureController({ camera, controls, canvas, hooks }) {
 
     const px = cursor.smx * window.innerWidth;
     const py = cursor.smy * window.innerHeight;
-    hooks.onCursor && hooks.onCursor(present ? { x: px, y: py, pinch: t.pinch, fist: t.fist, open: t.open } : null);
+    hooks.onCursor &&
+      hooks.onCursor(present ? { x: px, y: py, pinch: t.pinch, fist: t.fist, open: t.open } : null);
 
     if (!present) {
       state.dragging = false;

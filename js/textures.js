@@ -131,7 +131,7 @@ export function hullTextures() {
       const tone = 0.8 + rnd() * 0.36;
       const base = [150, 158, 170];
       g.fillStyle = `rgba(${Math.round(base[0] * tone)},${Math.round(base[1] * tone)},${Math.round(
-        base[2] * tone
+        base[2] * tone,
       )},0.55)`;
       g.fillRect(x, y, w, h);
 
@@ -292,7 +292,14 @@ export function hullTextures() {
   }
 
   // 暗角
-  const vig = g.createRadialGradient(SIZE / 2, SIZE / 2, SIZE * 0.2, SIZE / 2, SIZE / 2, SIZE * 0.78);
+  const vig = g.createRadialGradient(
+    SIZE / 2,
+    SIZE / 2,
+    SIZE * 0.2,
+    SIZE / 2,
+    SIZE / 2,
+    SIZE * 0.78,
+  );
   vig.addColorStop(0, "rgba(0,0,0,0)");
   vig.addColorStop(1, "rgba(0,0,0,0.2)");
   g.fillStyle = vig;
@@ -306,16 +313,23 @@ export function hullTextures() {
   const at = (x, y) => hData[((y & (SIZE - 1)) * SIZE + (x & (SIZE - 1))) * 4] / 255;
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
-      const tl = at(x - 1, y - 1), t = at(x, y - 1), tr = at(x + 1, y - 1);
-      const l = at(x - 1, y), rr = at(x + 1, y);
-      const bl = at(x - 1, y + 1), b = at(x, y + 1), br = at(x + 1, y + 1);
+      const tl = at(x - 1, y - 1),
+        t = at(x, y - 1),
+        tr = at(x + 1, y - 1);
+      const l = at(x - 1, y),
+        rr = at(x + 1, y);
+      const bl = at(x - 1, y + 1),
+        b = at(x, y + 1),
+        br = at(x + 1, y + 1);
       const dx = tr + 2 * rr + br - (tl + 2 * l + bl);
       const dy = bl + 2 * b + br - (tl + 2 * t + tr);
       let nx = -dx * strength;
       let ny = -dy * strength;
       let nz = 1;
       const len = Math.hypot(nx, ny, nz);
-      nx /= len; ny /= len; nz /= len;
+      nx /= len;
+      ny /= len;
+      nz /= len;
       const o = (y * SIZE + x) * 4;
       nImg.data[o] = (nx * 0.5 + 0.5) * 255;
       nImg.data[o + 1] = (ny * 0.5 + 0.5) * 255;
@@ -541,7 +555,11 @@ export function starTexture() {
     const a = 0.25 + rnd() * 0.75;
     const hue = rnd();
     const col =
-      hue < 0.2 ? `rgba(190,215,255,${a})` : hue < 0.85 ? `rgba(255,255,255,${a})` : `rgba(255,222,190,${a})`;
+      hue < 0.2
+        ? `rgba(190,215,255,${a})`
+        : hue < 0.85
+          ? `rgba(255,255,255,${a})`
+          : `rgba(255,222,190,${a})`;
     g.fillStyle = col;
     g.beginPath();
     g.arc(x, y, rr, 0, TAU);

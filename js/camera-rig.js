@@ -47,7 +47,11 @@ export function createCameraRig({ camera, controls, ship, state }) {
     let d = 0;
     for (let i = 0; i < 8; i++) {
       _corner
-        .set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)
+        .set(
+          i & 1 ? box.max.x : box.min.x,
+          i & 2 ? box.max.y : box.min.y,
+          i & 4 ? box.max.z : box.min.z,
+        )
         .sub(_center);
       const zf = _corner.dot(forward);
       d = Math.max(d, zf + Math.abs(_corner.dot(right)) / hT, zf + Math.abs(_corner.dot(up)) / vT);

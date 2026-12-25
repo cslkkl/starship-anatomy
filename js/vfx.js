@@ -201,7 +201,7 @@ export function createEngineFX(parts) {
         depthWrite: false,
         transparent: true,
         opacity: 0.9,
-      })
+      }),
     );
     glow.scale.setScalar(cfg.radius * 4.2);
     glow.position.z = 0.05;
@@ -328,7 +328,6 @@ function makeBeamMaterial(color = 0x8fe8ff) {
 export function createLaserFX(parts) {
   const cannonPart = parts.find((p) => p.id === "cannons");
   const beams = [];
-  const flashes = [];
   const muzzleFlashTex = softCircle("rgba(220,250,255,1)", "rgba(90,190,255,0)");
 
   if (cannonPart && cannonPart.group.userData.muzzles) {
@@ -367,7 +366,7 @@ export function createLaserFX(parts) {
           depthWrite: false,
           transparent: true,
           opacity: 0,
-        })
+        }),
       );
       flash.position.copy(m);
       flash.scale.setScalar(0.001);
@@ -384,7 +383,6 @@ export function createLaserFX(parts) {
 
   let active = false;
   let timer = 0;
-  let nextIndex = 0;
 
   function fire(i) {
     const b = beams[i];
@@ -416,7 +414,6 @@ export function createLaserFX(parts) {
       // 双管齐射
       fire(0);
       fire(1);
-      nextIndex++;
       timer = 1.15 + Math.random() * 0.35;
     }
 
@@ -427,7 +424,7 @@ export function createLaserFX(parts) {
       b.t += dt;
       const age = b.t;
       // 0.0-0.06 充能，0.06-0.16 满功率，0.16-0.3 衰减
-      let op = 0;
+      let op;
       if (age < 0.09) op = age / 0.09;
       else if (age < 0.42) op = 1.0;
       else op = Math.max(0, 1 - (age - 0.42) / 0.18);
@@ -465,7 +462,13 @@ export function createLaserFX(parts) {
     }
   }
 
-  return { update, setActive, get active() { return active; } };
+  return {
+    update,
+    setActive,
+    get active() {
+      return active;
+    },
+  };
 }
 
 /* ------------------------------------------------------------

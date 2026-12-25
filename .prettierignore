@@ -1,0 +1,6 @@
+# prettier 不该碰的东西
+node_modules/
+vendor/
+models/
+screenshots/
+package-lock.json

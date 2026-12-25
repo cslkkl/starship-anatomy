@@ -23,6 +23,7 @@
 ## 常用命令
 
 - 开发预览：`node server.mjs 4173` → http://127.0.0.1:4173/
+- Lint / 格式：`npm run lint` · `npm run format:check`（`npm run format` 可自动修）
 - 远程仓库：https://github.com/cslkkl/starship-anatomy
 - 重新 vendor three：从 `node_modules/three` 拷贝内核与用到的 addons 到 `vendor/`
 - 文档链接校验：
@@ -45,20 +46,21 @@ python C:\Users\11965\.agents\skills\maintenance-flow\check-line-endings.py .
 
 ## 验证快照
 
-项目无 CI，验收靠手动清单。
+CI：`.github/workflows/ci.yml`（ESLint + Prettier 格式检查 + JS 语法）。
+其余验收靠手动清单。
 
 - 13 个部件、79 个可拾取网格、展开后 11 条标签（同组合并后）。
 - 控制台 0 错误 0 警告（干净加载）。
 - 已手动验收：剖析、逐级、复位、检视、单件剖析、聚焦、X 光、激光、GTAO、
   5 个机位、截图导出、移动端抽屉、手势四姿态与关闭清场。
 - 文档校验：链接 0 错误 0 警告，行尾 0 不一致。
+- 2026-12-25：ESLint / Prettier / pre-commit / CI 接入；`npm run lint` 与 `npm run format:check` 均 exit 0；ESLint 首跑 7 条已修（未用 import / 未用变量 / 无效赋值）。
 - 手势的真实识别效果未经真人验证（开发环境无可用摄像头）。
 
 ## 待办
 
 - [ ] 无自动化测试，验收全靠手动清单
 - [ ] `main.js` 约 900 行、`ship.js` 约 1300 行，超出单文件合适规模
-- [ ] 未配 ESLint / Prettier / pre-commit / CI
 
 ## 活跃坑
 

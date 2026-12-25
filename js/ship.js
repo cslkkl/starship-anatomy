@@ -118,7 +118,7 @@ function loftHull(sections, perCorner = 4, capFront = true, capBack = true) {
     roundedRectSamples(s.w, s.top, s.bot, s.r, perCorner).map(([x, y]) => ({
       x: x + (s.xOff || 0),
       y: y + (s.yOff || 0),
-    }))
+    })),
   );
   const N = rings[0].length;
   const zs = sections.map((s) => s.z);
@@ -188,7 +188,8 @@ function loftHull(sections, perCorner = 4, capFront = true, capBack = true) {
 }
 
 /** XZ 平面形状挤出（厚度沿 Y），保留平面坐标 */
-function extrudePlanform(points, thickness, bevel = 0.06) {  const shape = new THREE.Shape();
+function extrudePlanform(points, thickness, bevel = 0.06) {
+  const shape = new THREE.Shape();
   points.forEach(([x, z], i) => {
     if (i === 0) shape.moveTo(x, -z);
     else shape.lineTo(x, -z);
@@ -416,7 +417,11 @@ function buildBridge() {
   // 舷窗分隔框
   for (let i = 0; i < 6; i++) {
     const a = -0.98 + i * 0.39;
-    box(b, "dark", 0.03, 0.28, 0.1, [Math.sin(a) * 0.44, 1.6, 4.06 - Math.cos(a) * 0.02], 0, [0, a, 0]);
+    box(b, "dark", 0.03, 0.28, 0.1, [Math.sin(a) * 0.44, 1.6, 4.06 - Math.cos(a) * 0.02], 0, [
+      0,
+      a,
+      0,
+    ]);
   }
 
   // 舰桥侧翼传感板
@@ -429,7 +434,14 @@ function buildBridge() {
   strip(b, "accent", 0.44, 0.04, 0.04, [0, 1.75, 4.22]);
   strip(b, "glowCyan", 0.14, 0.025, 0.4, [0, 1.18, 2.4]);
 
-  greeble(b, "dark", { count: 10, seed: 3, area: [-0.32, 0.32, 2.5, 3.7], y: 1.37, size: [0.1, 0.035, 0.09], spread: 0.5 });
+  greeble(b, "dark", {
+    count: 10,
+    seed: 3,
+    area: [-0.32, 0.32, 2.5, 3.7],
+    y: 1.37,
+    size: [0.1, 0.035, 0.09],
+    spread: 0.5,
+  });
 
   b.flush(g, createMaterialSet(0xffc266), "bridge");
   return g;
@@ -479,11 +491,43 @@ function buildHull() {
   }
 
   // 甲板设备
-  greeble(b, "dark", { count: 34, seed: 21, area: [-0.66, 0.66, -2.4, 3.9], y: 1.23, size: [0.15, 0.05, 0.12], spread: 0.7 });
-  greeble(b, "carbon", { count: 22, seed: 33, area: [-0.55, 0.55, -2.8, 3.2], y: 1.18, size: [0.1, 0.025, 0.16], spread: 0.6 });
+  greeble(b, "dark", {
+    count: 34,
+    seed: 21,
+    area: [-0.66, 0.66, -2.4, 3.9],
+    y: 1.23,
+    size: [0.15, 0.05, 0.12],
+    spread: 0.7,
+  });
+  greeble(b, "carbon", {
+    count: 22,
+    seed: 33,
+    area: [-0.55, 0.55, -2.8, 3.2],
+    y: 1.18,
+    size: [0.1, 0.025, 0.16],
+    spread: 0.6,
+  });
   // 侧面细节
-  greeble(b, "dark", { count: 18, seed: 44, axis: "x", side: 1, area: [-2.4, 3.4, -0.6, 0.4], y: 1.2, size: [0.09, 0.12, 0.1], spread: 0.5 });
-  greeble(b, "dark", { count: 18, seed: 45, axis: "x", side: -1, area: [-2.4, 3.4, -0.6, 0.4], y: 1.2, size: [0.09, 0.12, 0.1], spread: 0.5 });
+  greeble(b, "dark", {
+    count: 18,
+    seed: 44,
+    axis: "x",
+    side: 1,
+    area: [-2.4, 3.4, -0.6, 0.4],
+    y: 1.2,
+    size: [0.09, 0.12, 0.1],
+    spread: 0.5,
+  });
+  greeble(b, "dark", {
+    count: 18,
+    seed: 45,
+    axis: "x",
+    side: -1,
+    area: [-2.4, 3.4, -0.6, 0.4],
+    y: 1.2,
+    size: [0.09, 0.12, 0.1],
+    spread: 0.5,
+  });
 
   b.flush(g, createMaterialSet(), "hull");
   return g;
@@ -561,8 +605,25 @@ function buildWing(side) {
     const segLen = 1.25;
     const zAt = 2.75 - (t0 - 0.72) * 0.9;
     const ang = Math.atan2(-0.9, 1);
-    box(b, "plate", segLen * 1.02, 0.07, 0.28, [s * (t0 + segLen * 0.5), 0.19 - i * 0.03, zAt - 0.1], 0.02, [0, s * ang, s * -0.02]);
-    strip(b, "accent", segLen * 0.9, 0.012, 0.012, [s * (t0 + segLen * 0.5), 0.235 - i * 0.03, zAt - 0.22], [0, s * ang, 0]);
+    box(
+      b,
+      "plate",
+      segLen * 1.02,
+      0.07,
+      0.28,
+      [s * (t0 + segLen * 0.5), 0.19 - i * 0.03, zAt - 0.1],
+      0.02,
+      [0, s * ang, s * -0.02],
+    );
+    strip(
+      b,
+      "accent",
+      segLen * 0.9,
+      0.012,
+      0.012,
+      [s * (t0 + segLen * 0.5), 0.235 - i * 0.03, zAt - 0.22],
+      [0, s * ang, 0],
+    );
   }
   void leSlope;
 
@@ -608,7 +669,16 @@ function buildWing(side) {
     b.add("plate", mNose, M.trs([x, yy, z + 0.69]));
     for (let k = 0; k < 4; k++) {
       const a = (k / 4) * TAU + Math.PI / 4;
-      box(b, "dark", 0.018, 0.09, 0.18, [x + Math.cos(a) * 0.085, yy + Math.sin(a) * 0.085, z - 0.68], 0, [0, 0, a]);
+      box(
+        b,
+        "dark",
+        0.018,
+        0.09,
+        0.18,
+        [x + Math.cos(a) * 0.085, yy + Math.sin(a) * 0.085, z - 0.68],
+        0,
+        [0, 0, a],
+      );
     }
   }
 
@@ -698,7 +768,16 @@ function buildEngine(kind, side = 0) {
   // 喷口外圈散热片
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * TAU;
-    box(b, "dark", 0.045, 0.1, 0.55, [x + Math.cos(a) * radius * 0.99, y + Math.sin(a) * radius * 0.99, nozzleZ + 0.06], 0.01, [a, 0, 0]);
+    box(
+      b,
+      "dark",
+      0.045,
+      0.1,
+      0.55,
+      [x + Math.cos(a) * radius * 0.99, y + Math.sin(a) * radius * 0.99, nozzleZ + 0.06],
+      0.01,
+      [a, 0, 0],
+    );
   }
 
   if (kind !== "center") {
@@ -708,12 +787,30 @@ function buildEngine(kind, side = 0) {
     box(b, "dark", 0.3, 0.22, 0.9, [x - side * 0.2, y - 0.02, bodyZ + 0.6], 0.05);
     // 散热格栅
     for (let i = 0; i < 3; i++) {
-      box(b, "carbon", 0.04, 0.26, 0.6, [x + side * radius * 1.01, y + 0.1, bodyZ + 0.5 - i * 0.7], 0, [0, 0, 0.1]);
+      box(
+        b,
+        "carbon",
+        0.04,
+        0.26,
+        0.6,
+        [x + side * radius * 1.01, y + 0.1, bodyZ + 0.5 - i * 0.7],
+        0,
+        [0, 0, 0.1],
+      );
     }
   } else {
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * TAU + 0.4;
-      box(b, "carbon", 0.06, 0.26, 0.8, [x + Math.cos(a) * radius * 1.01, y + Math.sin(a) * radius * 1.01, bodyZ], 0, [a, 0, 0]);
+      box(
+        b,
+        "carbon",
+        0.06,
+        0.26,
+        0.8,
+        [x + Math.cos(a) * radius * 1.01, y + Math.sin(a) * radius * 1.01, bodyZ],
+        0,
+        [a, 0, 0],
+      );
     }
   }
 
