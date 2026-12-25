@@ -14,9 +14,9 @@ import { createEnvironment } from "./env.js";
 import { createEngineFX, createLaserFX } from "./vfx.js";
 import { createExploder } from "./exploder.js";
 import { createLabels } from "./labels.js";
-import { createCameraRig, VIEW_DIRS } from "./camera-rig.js";
+import { createCameraRig } from "./camera-rig.js";
 import { createGestureController } from "./gesture.js";
-import { clamp, damp, lerp } from "./util.js";
+import { damp, lerp } from "./util.js";
 
 /* ------------------------------------------------------------
    基础环境
@@ -75,7 +75,7 @@ function buildEnvironmentMap() {
       new THREE.MeshBasicMaterial({
         color: new THREE.Color(color).multiplyScalar(intensity),
         side: THREE.DoubleSide,
-      })
+      }),
     );
     m.position.set(...pos);
     m.rotation.set(...rot);
@@ -187,11 +187,30 @@ composer.addPass(renderPass);
 const gtao = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
 gtao.output = GTAOPass.OUTPUT.Default;
 gtao.blendIntensity = 0.85;
-gtao.updateGtaoMaterial({ radius: 0.42, distanceExponent: 1.6, thickness: 1.2, scale: 1.0, samples: 12 });
-gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1, rings: 2, samples: 12 });
+gtao.updateGtaoMaterial({
+  radius: 0.42,
+  distanceExponent: 1.6,
+  thickness: 1.2,
+  scale: 1.0,
+  samples: 12,
+});
+gtao.updatePdMaterial({
+  lumaPhi: 10,
+  depthPhi: 2,
+  normalPhi: 3,
+  radius: 6,
+  radiusExponent: 1,
+  rings: 2,
+  samples: 12,
+});
 composer.addPass(gtao);
 
-const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.42, 0.7, 0.78);
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.42,
+  0.7,
+  0.78,
+);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -306,7 +325,7 @@ function updateBracket(dt) {
   bracket.scale.set(
     Math.max(_size.x * 0.5 + pad, 0.05),
     Math.max(_size.y * 0.5 + pad, 0.05),
-    Math.max(_size.z * 0.5 + pad, 0.05)
+    Math.max(_size.z * 0.5 + pad, 0.05),
   );
   bracket.scale.multiplyScalar(1 + Math.sin(performance.now() * 0.003) * 0.008);
 }
@@ -395,7 +414,7 @@ ship.parts.forEach((p) => {
   const li = document.createElement("li");
   li.innerHTML = `<span class="dot"></span><span class="nm">${p.name}</span><span class="code">${p.code.replace(
     "SYS-",
-    ""
+    "",
   )}</span>`;
   li.addEventListener("click", () => inspect(p.id, true));
   li.addEventListener("mouseenter", () => (state.hovered = p.id));
@@ -503,7 +522,11 @@ function applyXray(on) {
       if (o.userData.decal) return;
       const m = o.material;
       if (m.userData._orig === undefined) {
-        m.userData._orig = { transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite };
+        m.userData._orig = {
+          transparent: m.transparent,
+          opacity: m.opacity,
+          depthWrite: m.depthWrite,
+        };
       }
       if (on && isShell) {
         m.transparent = true;
@@ -792,7 +815,15 @@ function tick() {
   // 手势开启时，准星高亮与鼠标悬停统一走 state.hovered
   if (gesture.isOn && gestureEl.hud) {
     const t = gesture.tracker;
-    gestureEl.hud.textContent = !t.present ? "待识别" : t.pinch ? "捏合" : t.fist ? "握拳" : t.open ? "张掌" : "指向";
+    gestureEl.hud.textContent = !t.present
+      ? "待识别"
+      : t.pinch
+        ? "捏合"
+        : t.fist
+          ? "握拳"
+          : t.open
+            ? "张掌"
+            : "指向";
   }
 
   if (ship.root) {
@@ -872,7 +903,14 @@ window.__ARGUS__ = {
   ortho: (which = "top") => {
     const w = 30;
     const aspect = window.innerWidth / window.innerHeight;
-    const cam = new THREE.OrthographicCamera((-w * aspect) / 2, (w * aspect) / 2, w / 2, -w / 2, 0.1, 200);
+    const cam = new THREE.OrthographicCamera(
+      (-w * aspect) / 2,
+      (w * aspect) / 2,
+      w / 2,
+      -w / 2,
+      0.1,
+      200,
+    );
     const t = new THREE.Vector3(0, 0, -0.5);
     if (which === "top") cam.position.set(0, 40, 0.001);
     if (which === "side") cam.position.set(40, 0, 0.001);

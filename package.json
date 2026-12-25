@@ -7,9 +7,20 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs 4173",
-    "dev": "node server.mjs 4173"
+    "dev": "node server.mjs 4173",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,mjs,cjs,json,css,html,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,cjs,json,css,html,md,yml,yaml}\""
   },
   "dependencies": {
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

@@ -125,12 +125,7 @@ function createStars() {
 
     const t = rnd();
     // 冷白 → 淡蓝 → 暖黄
-    const c =
-      t < 0.55
-        ? [0.82, 0.9, 1.0]
-        : t < 0.85
-        ? [1.0, 0.98, 0.94]
-        : [1.0, 0.86, 0.68];
+    const c = t < 0.55 ? [0.82, 0.9, 1.0] : t < 0.85 ? [1.0, 0.98, 0.94] : [1.0, 0.86, 0.68];
     colorArr[i * 3] = c[0];
     colorArr[i * 3 + 1] = c[1];
     colorArr[i * 3 + 2] = c[2];
@@ -277,5 +272,11 @@ export function createEnvironment(scene) {
     gridTarget = on ? 0.9 : 0;
   }
 
-  return { update, setGrid, get gridOn() { return gridTarget > 0; } };
+  return {
+    update,
+    setGrid,
+    get gridOn() {
+      return gridTarget > 0;
+    },
+  };
 }

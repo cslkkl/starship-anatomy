@@ -24,7 +24,7 @@ export function createLabels({ ship, camera, state, el }) {
     div.className = "lbl";
     div.innerHTML = `<span class="anchor"></span><span class="lead"></span><span class="tag"><i class="code">${p.code.replace(
       "SYS-",
-      ""
+      "",
     )}</i>${p.name}</span>`;
     layer.appendChild(div);
     return {
@@ -59,7 +59,9 @@ export function createLabels({ ship, camera, state, el }) {
     const prRect = el.panelRight.getBoundingClientRect();
     const safeLeft = plRect.right + 14;
     const safeRight =
-      prRect.width > 0 && !el.panelRight.classList.contains("collapsed") ? prRect.left - 14 : w - 24;
+      prRect.width > 0 && !el.panelRight.classList.contains("collapsed")
+        ? prRect.left - 14
+        : w - 24;
     const safeTop = 78;
     const safeBottom = h - 92;
 
@@ -135,7 +137,10 @@ export function createLabels({ ship, camera, state, el }) {
         let spread = 0;
         for (let i = 0; i < list.length; i++)
           for (let j = i + 1; j < list.length; j++)
-            spread = Math.max(spread, Math.hypot(list[i].rawX - list[j].rawX, list[i].rawY - list[j].rawY));
+            spread = Math.max(
+              spread,
+              Math.hypot(list[i].rawX - list[j].rawX, list[i].rawY - list[j].rawY),
+            );
         if (spread > 200) continue;
 
         const ax = list.reduce((s, c) => s + c.rawX, 0) / list.length;
