@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/brand/icon.png" alt="ARGUS-IX 徽章" width="88" height="88">
+
 # ARGUS-IX
 
 **深空战术巡洋舰 · 可剖析的结构展示台**
