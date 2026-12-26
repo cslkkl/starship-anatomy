@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/icon.png" alt="starship-anatomy — 珊瑚橙与天蓝色复古小飞船" width="96" height="96">
+</p>
+
 <div align="center">
 
 # ARGUS-IX
